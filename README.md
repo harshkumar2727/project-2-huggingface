@@ -6,130 +6,56 @@ colorTo: green
 sdk: docker
 app_port: 8000
 ---
+# TDS Data Analyst Agent
 
-# ⚡ Data Analyst Agent — Your AI-Powered Data Companion
-> Smarter, faster, and more intuitive analysis of your datasets using **Generative AI + Python magic.**
+An intelligent, AI-powered data analyst agent that can answer questions about datasets, perform analysis, and generate visualizations. This agent is built with FastAPI and LangChain, leveraging the power of Google's Gemini models.
 
----
-## 📌 What Is This?
-Meet **Data Analyst Agent 2.0** — an AI-driven assistant that eliminates tedious data crunching.  
-Upload your dataset + queries, and instantly get:  
-✅ Visual reports  
-✅ AI-generated insights  
-✅ Automated workflows  
+## 🚀 Features
 
-Perfect for:  
-- Analysts 🧾  
-- Researchers 🔬  
-- Startups & Businesses 📈  
-- Anyone who loves turning raw data into knowledge  
+* **Interactive Web Interface**: A user-friendly, responsive web UI for uploading files and viewing results.
+* **Multiple Data Sources**: Supports various data file formats, including CSV, Excel, Parquet, and JSON.
+* **Web Scraping**: Can fetch and analyze data directly from URLs.
+* **AI-Powered Analysis**: Uses LangChain and Google Gemini to understand questions and generate Python code for analysis.
+* **Code Execution Sandbox**: Safely executes generated code in a sandboxed environment.
+* **Data Visualization**: Generates and displays plots and charts based on the analysis.
+* **Robust LLM Fallback**: Implements a fallback mechanism for Gemini API keys to ensure reliability.
+* **Easy Deployment**: Ready for deployment on platforms like Railway with included configuration files.
 
----
+## 🛠️ Installation
 
-## ✨ Key Highlights  
+To run this project locally, follow these steps:
 
-| Feature                  | Why It’s Awesome 🚀 |
-|---------------------------|----------------------|
-| 🤖 AI-Powered Insights    | Uses Google’s Generative AI to “understand” your data |
-| 📊 Rich Visualizations    | Generates plots with **Seaborn & Matplotlib** |
-| 🌍 Web Scraper Mode       | Fetch live data directly from URLs |
-| 📂 Multi-Format Friendly  | Accepts CSV, Excel, JSON, Parquet, or TXT |
-| 🔄 Ask Many at Once       | Batch processing for multiple questions |
-| 🖥️ Simple-to-Use Interface | Beginner friendly, no steep learning curve |
-| ⚡ Super-Fast Execution   | Optimized for speed + real-time feedback |
+1.  **Clone the repository:**
+    ```bash
+    git clone [https://github.com/your-username/your-repo.git](https://github.com/your-username/your-repo.git)
+    cd your-repo
+    ```
 
----
+2.  **Create a virtual environment:**
+    ```bash
+    python -m venv venv
+    source venv/bin/activate  # On Windows, use `venv\Scripts\activate`
+    ```
 
-## 🚀 Getting Started  
+3.  **Install the dependencies:**
+    ```bash
+    pip install -r requirements.txt
+    ```
 
-### 1️⃣ Clone the Repo  - git clone https://github.com/your-username/data-analyst-agent.git
-cd data-analyst-agent
+4.  **Create a `.env` file** in the root directory and add your Google Gemini API keys. You can add up to 10 keys for load balancing. If you only have one, you can repeat it.
+    ```env
+    gemini_api_1=your_api_key_here
+    gemini_api_2=your_api_key_here
+    # ... up to gemini_api_10
+    LLM_TIMEOUT_SECONDS=240
+    ```
 
-### 2️⃣ Install Requirements  - pip install -r requirements.txt
+## Usage
 
-### 3️⃣ Configure API Keys  
-Create a `.env` file inside the root folder:  
-GEMINI_API_KEY=your_google_api_key
-LLM_TIMEOUT_SECONDS=240
+To start the application, run the following command:
 
-
-### 4️⃣ Start the Application  - python -m uvicorn app:app --reload
-
-Now open [**http://localhost:8000/**](http://localhost:8000/) in your browser 🌐  
-
-## 🧑‍💻 How It Works  
-
-1. **Write Your Questions**  
-   Create a `.txt` file with queries like:  What’s the revenue growth month-over-month?, Find correlation between Age and Income, Show most profitable products...etc
-
-2. **Upload Dataset + Questions File**  
-- Dataset (optional) → CSV, Excel, JSON, Parquet, or TXT  
-- Questions file (required) → Plain text  
-
-3. **Voilà!**  
-- AI processes the queries  
-- Generates insights + summaries  
-- Builds neat visualizations  
-
----
-
-## 🛠 Tech Behind the Scenes  
-
-### Backend  
-- FastAPI ⚡ → High-performance web server  
-- LangChain 🧠 → Orchestrates LLM interactions  
-- Google Generative AI ✨ → Core AI engine  
-- Pandas + NumPy 📊 → Data wrangling made smooth  
-- Seaborn + Matplotlib 🎨 → Clean, insightful charts  
-
-### Frontend  
-- HTML5 + CSS + JavaScript  
-- Bootstrap-inspired modern UI  
-
----
-
-## 🔧 API Blueprint  
-
-| Method | Endpoint  | Purpose |
-|--------|-----------|----------|
-| `GET`  | `/`       | Access web app |
-| `POST` | `/api`    | Submit dataset + questions |
-| `GET`  | `/summary`| App diagnostics & summaries |
-
----
-
-## 📂 File Support  
-
-| Format | Extensions |
-|--------|------------|
-| CSV    | `.csv`     |
-| Excel  | `.xlsx`, `.xls` |
-| JSON   | `.json`    |
-| Parquet| `.parquet` |
-| Text   | `.txt`     |
-
----
-
-## 🎯 Where Can You Use This?  
-
-- 📈 Business Strategy – Sales, KPIs, forecasts  
-- 🔬 Research – Data exploration, hypothesis validation  
-- 🤖 Data Science – Quick EDA, anomaly detection  
-- 📊 Reporting – Automated dashboards  
-
----
-
-## 🔒 Security First  
-- ✅ No cloud storage → All data stays local  
-- ✅ API keys kept safe via `.env`  
-- ✅ Configurable CORS policy for production use  
-
----
-
-## 📜 License  
-
-Licensed under **MIT** – free for personal & commercial use. 
-
+```bash
+uvicorn app:app --host 0.0.0.0 --port 8000
 
 
 
